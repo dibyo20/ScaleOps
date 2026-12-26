@@ -8,3 +8,5 @@ router.post('/register', register);
 router.post('/login', login);
 router.post('/me', requireAuth, getProfile);
 router.post('/logout', logout);
+
+export default router;

@@ -1,4 +1,4 @@
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs"
 import { User } from "./user.model.js";
 import { env } from "../../config/env.js";
 

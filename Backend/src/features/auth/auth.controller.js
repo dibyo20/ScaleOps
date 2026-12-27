@@ -3,6 +3,18 @@ import { User } from "./user.model.js";
 import { env } from "../../config/env.js";
 import jwt from "jsonwebtoken";
 
+const cookie_name = "zerodown_token";
+
+function getCookieOptions() {
+  return {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: env.nodeEnv === "production",
+    path: "/",
+    maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+  }
+}
+
 function signToken(user) {
   return jwt.sign(
     {
@@ -40,6 +52,8 @@ export async function register(req, res, next) {
     });
     const token = signToken(user);
 
+    res.cookie(cookie_name, token, getCookieOptions());
+
     return res.status(201).json({
       message: "User created successfully",
       token,
@@ -73,6 +87,8 @@ export async function login(req, res, next) {
 
     const token = signToken(user);
 
+    res.cookie(cookie_name, token, getCookieOptions());
+
     return res.status(200).json({
       message: "Login successful",
       token,
@@ -102,11 +118,13 @@ export function logout(req, res) {
       return res.status(400).json({ message: "Token not provided" });
     }
 
+    res.clearCookie(cookie_name, getCookieOptions());
+
     res.status(200).json({
       message: "Logout Successfull",
       token: token,
     });
   } catch (error) {
-    return res.status(500).json({ message: "Server error" });
+    next(error);
   }
 }

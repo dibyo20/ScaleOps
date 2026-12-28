@@ -16,9 +16,9 @@ This file sets up **real-time, two-way communication** using **Socket.IO** (WebS
 ## How `initSocket(httpServer)` Works
 
 1. **Creates the Socket.IO server** with CORS settings matching `env.corsOrigin` (and `credentials: true`).
-2. **Attaches the Redis Adapter** (using `pubClient` and `subClient` from `getRedisClients()`):
+2. **Attaches the Redis Adapter** (using `pubClient` and `subClient` from `getRedisClient()`):
    - *Why?* If you run 2 or more backend servers (instances), a user connected to Server A can still receive broadcasts sent from Server B through Redis.
-   - *(Student Note: `getRedisClients()` in `config/redis.js` is an `async` function, so `initSocket` will need `await getRedisClients()`—and to be `async`—for `pubClient` and `subClient` to be read properly.)*
+   - *(Student Note: `getRedisClient()` in `config/redis.js` is an `async` function, so `initSocket` will need `await getRedisClient()`—and to be `async`—for `pubClient` and `subClient` to be read properly.)*
 3. **Listens for client connections (`io.on('connection', ...)`):**
    - Logs `"Socket connected"` with `socket.id`.
    - Immediately sends a `'server:welcome'` event to that client containing `instance`, `port`, `socketId`, and `timestamp`.

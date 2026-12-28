@@ -38,31 +38,28 @@ Contains the helper and controller functions for authentication:
   3. Checks if a user with that `email` already exists (returns `409` if duplicate).
   4. Hashes the password with `bcrypt.hash(password, 10)` so the real password is never saved.
   5. Creates the user in MongoDB with `User.create(...)`.
-  6. Generates a JWT token with `signToken(user)` and returns `201 Created` with `{ message, token, user }`.
+  6. Generates a JWT token with `signToken(user)`, sets the `scaleops_token` HTTP-only cookie, and returns `201 Created` with `{ message, token, user }`.
 
 - **`login(req, res, next)`**:
   1. Checks that `email` and `password` are provided (returns `400` if missing).
   2. Finds the user by `email.toLowerCase()`.
   3. Compares the entered password with the stored hash using `bcrypt.compare(password, user.password)`. If no user or wrong password, returns `401`.
-  4. Generates a token with `signToken(user)` and returns `200 OK` with `{ message, token, user }`.
+  4. Generates a token with `signToken(user)`, sets the `scaleops_token` HTTP-only cookie, and returns `200 OK` with `{ message, token, user }`.
 
 - **`getProfile(req, res)`**:
   - Returns `200 OK` with `{ user: req.user }`.
   - `req.user` is attached earlier by the `requireAuth` middleware.
 
+- **`logout(req, res)`**:
+  - Reads the bearer token from `req.headers.authorization` (returns `400` if missing).
+  - Clears the `scaleops_token` cookie and returns `200 OK` with `{ message: "Logout Successfull", token }`.
+
 ---
 
 ## 3. `auth.routes.js` — Auth URL Endpoints
 
-Maps URLs to controller functions using `express.Router()`:
+Maps URLs to controller functions using `express.Router()` and exports `router`:
 - `POST /register` -> `register`
 - `POST /login` -> `login`
-- `POST /me` -> `requireAuth`, then `getProfile` (protected route!)
-- `// router.post('/logout', )` -> commented-out placeholder.
-
----
-
-## Student Notes (Work in Progress)
-When reading this folder, notice a few things that are still being wired up:
-1. `auth.controller.js` calls `jwt.sign(...)`, so `import jwt from "jsonwebtoken";` will need to be added at the top when enabling auth.
-2. `auth.routes.js` creates `router`, and will need `export default router;` at the bottom before `app.js` can mount it at `/api/auth`.
+- `GET /me` -> `requireAuth`, then `getProfile` (protected route!)
+- `GET /logout` -> `logout`

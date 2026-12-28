@@ -1,6 +1,6 @@
 # 05 — `backend/src/features/system/` (System & Health Endpoints)
 
-This folder provides **system monitoring and testing endpoints**. These are super useful in production (and in "ZeroDown" zero-downtime deployments!) so load balancers and developers can check if the server is alive and ready.
+This folder provides **system monitoring and testing endpoints**. These are super useful in production (and in ScaleOps zero-downtime deployments!) so load balancers and developers can check if the server is alive and ready.
 
 All routes here are mounted under `/api` in `src/app.js`.
 

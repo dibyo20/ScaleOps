@@ -162,7 +162,7 @@
           expects a valid bearer JWT in the
           <code class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-zinc-900 border border-indigo-200/60 dark:border-indigo-500/30 font-mono text-[11px]">Authorization: Bearer &lt;token&gt;</code>
           header. Registration and login also set the
-          <code class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-zinc-900 border border-indigo-200/60 dark:border-indigo-500/30 font-mono text-[11px]">zerodown_token</code>
+          <code class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-zinc-900 border border-indigo-200/60 dark:border-indigo-500/30 font-mono text-[11px]">scaleops_token</code>
           HTTP-only cookie; the route guard itself reads the bearer header.
         </div>
       </div>
@@ -376,8 +376,8 @@
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300">Mixed</span>
               </div>
               <div class="text-[10px] font-mono leading-relaxed">
-                <span class="text-emerald-600 dark:text-emerald-400">POST /register · /login</span><br/>
-                <span class="text-amber-600 dark:text-amber-400">POST /me · /logout</span>
+                <span class="text-emerald-600 dark:text-emerald-400">POST /register · /login · GET /logout</span><br/>
+                <span class="text-amber-600 dark:text-amber-400">GET /me</span>
               </div>
             </button>
 
@@ -509,7 +509,7 @@
       { method: 'POST', path: '/api/auth/register', access: 'Public', group: 'auth', purpose: 'Register a user; accepts name, email, and password.' },
       { method: 'POST', path: '/api/auth/login', access: 'Public', group: 'auth', purpose: 'Log in with email and password.' },
       { method: 'GET', path: '/api/auth/me', access: 'Protected', group: 'auth', purpose: "Return the authenticated user's token data." },
-      { method: 'GET', path: '/api/auth/logout', access: 'Protected', group: 'auth', purpose: 'Clear the zerodown_token cookie.' },
+      { method: 'GET', path: '/api/auth/logout', access: 'Public', group: 'auth', purpose: 'Clear the scaleops_token cookie (checks Bearer header).' },
       { method: 'GET', path: '/api/courses', access: 'Public', group: 'courses', purpose: 'List courses.' },
       { method: 'GET', path: '/api/courses/:id', access: 'Public', group: 'courses', purpose: 'Get one course by ID.' },
       { method: 'POST', path: '/api/courses', access: 'Protected', group: 'courses', purpose: 'Create a course.' },
@@ -517,7 +517,7 @@
       { method: 'DELETE', path: '/api/courses/:id', access: 'Protected', group: 'courses', purpose: 'Delete a course.' },
       { method: 'POST', path: '/api/enrollments', access: 'Protected', group: 'enrollments', purpose: 'Enroll the authenticated user; accepts courseId.' },
       { method: 'GET', path: '/api/enrollments/me', access: 'Protected', group: 'enrollments', purpose: "List the authenticated user's enrollments." },
-      { method: 'POST', path: '/api/uploads', access: 'Protected', group: 'uploads', purpose: 'Upload one multipart file using field name file (maximum 5 MB).' }
+      { method: 'POST', path: '/api/uploads', access: 'Protected', group: 'uploads', purpose: 'Planned multipart file upload (currently commented out in src/app.js).' }
     ];
 
     // Badge styles by HTTP method

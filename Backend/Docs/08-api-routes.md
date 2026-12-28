@@ -19,10 +19,10 @@ flowchart TD
 
     Client --> Middleware --> Router
     Router -->|"/api"| System["System endpoints<br/>GET /health · /readiness · /instance<br/>GET /slow · /test-error"]
-    Router -->|"/api/auth"| AuthRoutes["Auth endpoints<br/>POST /register · /login<br/>POST /me · /logout"]
+    Router -->|"/api/auth"| AuthRoutes["Auth endpoints<br/>POST /register · /login<br/>GET /me · /logout"]
     Router -->|"/api/courses"| CourseRoutes["Course endpoints<br/>GET / · /:id<br/>POST / · PATCH /:id · DELETE /:id"]
     Router -->|"/api/enrollments"| EnrollmentRoutes["Enrollment endpoints<br/>POST / · GET /me"]
-    Router -->|"/api/uploads"| UploadRoutes["Upload endpoint<br/>POST / (multipart file)"]
+    Router -->|"/api/uploads (planned)"| UploadRoutes["Upload endpoint<br/>POST / (commented out in app.js)"]
 
     System --> Handler
     AuthRoutes --> Handler
@@ -38,7 +38,7 @@ flowchart TD
 
 `requireAuth` expects a valid bearer JWT in the `Authorization` header. Routes
 marked protected in the table pass through this middleware before their
-handler. Registration and login also set the `zerodown_token` HTTP-only cookie;
+handler. Registration and login also set the `scaleops_token` HTTP-only cookie;
 the route guard itself reads the bearer header.
 
 ## Endpoint reference
@@ -52,8 +52,8 @@ the route guard itself reads the bearer header.
 | `GET` | `/api/test-error` | Public | Trigger the test error path. |
 | `POST` | `/api/auth/register` | Public | Register a user; accepts `name`, `email`, and `password`. |
 | `POST` | `/api/auth/login` | Public | Log in with `email` and `password`. |
-| `POST` | `/api/auth/me` | Protected | Return the authenticated user's token data. |
-| `POST` | `/api/auth/logout` | Protected | Clear the `zerodown_token` cookie. |
+| `GET` | `/api/auth/me` | Protected | Return the authenticated user's token data. |
+| `GET` | `/api/auth/logout` | Public | Clear the `scaleops_token` cookie (requires Bearer token in header). |
 | `GET` | `/api/courses` | Public | List courses. |
 | `GET` | `/api/courses/:id` | Public | Get one course by ID. |
 | `POST` | `/api/courses` | Protected | Create a course. |
@@ -61,7 +61,7 @@ the route guard itself reads the bearer header.
 | `DELETE` | `/api/courses/:id` | Protected | Delete a course. |
 | `POST` | `/api/enrollments` | Protected | Enroll the authenticated user; accepts `courseId`. |
 | `GET` | `/api/enrollments/me` | Protected | List the authenticated user's enrollments. |
-| `POST` | `/api/uploads` | Protected | Upload one multipart file using field name `file` (maximum 5 MB). |
+| `POST` | `/api/uploads` | Protected | Planned upload endpoint (currently commented out in `src/app.js`). |
 
 Any unmatched method/path reaches the 404 handler. Errors passed to Express's
 error middleware are handled by the shared error handler.

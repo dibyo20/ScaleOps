@@ -1,6 +1,6 @@
 # 04 — `backend/src/features/courses/` (Courses Feature)
 
-This folder is the **starter template** for the Courses feature (creating, listing, updating, and deleting courses). Right now it is a work in progress.
+This folder implements the **Courses feature** (creating, listing, updating, and deleting courses).
 
 ---
 
@@ -12,25 +12,29 @@ This folder is the **starter template** for the Courses feature (creating, listi
 - `title`: `String`, required, trimmed.
 - `description`: `String`, required, trimmed.
 - `level`: `String`, required, must be one of `"beginner"`, `"intermediate"`, or `"advanced"`.
-- `instructor`: `String`, defaults to `"ZeroDown Mentor"`.
+- `instructor`: `String`, defaults to `"ScaleOps Mentor"`.
+- `timestamps: true`: Mongoose automatically adds `createdAt` and `updatedAt` dates.
 
-*(Note: `mongoose.model('Course', courseSchema)` is not exported yet — it's ready to be exported when implementing the feature.)*
-
----
-
-## 2. `course.controller.js` — Empty Controller Stubs
-
-Currently contains 5 empty `async` function skeletons waiting to be implemented:
-- `listCourses(req, res)` — Get all courses
-- `getCourse(req, res)` — Get one course by ID
-- `createCourse(req, res)` — Create a new course
-- `updateCourse(req, res)` — Update an existing course
-- `deleteCourse(req, res)` — Delete a course
+Exports the Mongoose model as `Course`.
 
 ---
 
-## 3. `course.routes.js` — Route Placeholders
+## 2. `course.controller.js` — Course Logic
 
-Contains commented-out route ideas using `requireAuth` for protected actions (`createCourse`, `updateCourse`, `deleteCourse`).
+Contains 5 `async` controller functions:
+- `listCourses(_req, res, next)` — Get all courses sorted by newest first (`200 OK`).
+- `getCourse(req, res)` — Validate ObjectId (`400` if invalid) and get one course by ID (`404` if not found).
+- `createCourse(req, res)` — Validate `title` and `description` and create a new course (`201 Created`).
+- `updateCourse(req, res)` — Validate ObjectId and update an existing course (`404` if not found).
+- `deleteCourse(req, res, next)` — Validate ObjectId and delete a course (`404` if not found).
 
-*(Note: When uncommenting and finishing these routes, remember to use `router.post`, `router.put`/`router.patch`, and `router.delete` for creating, updating, and deleting instead of `router.get`, and add `export default router;`.)*
+---
+
+## 3. `course.routes.js` — Course URL Endpoints
+
+Maps URLs to controller functions using `express.Router()` and exports `router`:
+- `GET /` -> `listCourses` (public)
+- `GET /:id` -> `getCourse` (public)
+- `POST /` -> `requireAuth`, `createCourse` (protected)
+- `PATCH /:id` -> `requireAuth`, `updateCourse` (protected)
+- `DELETE /:id` -> `requireAuth`, `deleteCourse` (protected)

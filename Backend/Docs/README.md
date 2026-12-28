@@ -1,11 +1,11 @@
-# ZeroDown `backend/src` — Student Code Guide
+# ScaleOps `backend/src` — Student Code Guide
 
-Welcome! This `explanations/` folder explains **every file inside `backend/src/`** in simple, easy English so you can understand how the backend works step by step.
+Welcome! This `Docs/` folder explains **every file inside `backend/src/`** in simple, easy English so you can understand how the backend works step by step.
 
 Think of `backend/src/` like a well-organized restaurant:
 - **`config/`** = The utility room (power, water, fridge — environment settings, MongoDB, Redis).
 - **`shared/`** = Tools used by everyone (security guard, receipt printer, error handler, logger).
-- **`features/`** = Different departments/counters (Auth counter, Courses counter, System health counter).
+- **`features/`** = Different departments/counters (Auth counter, Courses counter, Enrollments counter, System health counter).
 - **`socket/`** = Live announcement speaker (real-time messages using Socket.IO).
 - **`app.js`** = The main floor manager that connects everything together.
 
@@ -21,8 +21,9 @@ backend/src/
 │   ├── db.js
 │   └── redis.js
 ├── features/               # App features grouped by topic
-│   ├── auth/               # User signup, login, and profile
-│   ├── courses/            # Course data & endpoints (currently a starter/WIP)
+│   ├── auth/               # User signup, login, logout, and profile
+│   ├── courses/            # Course CRUD data & endpoints
+│   ├── enrollments/        # Course enrollment data & endpoints
 │   └── system/             # Server health, readiness, and test endpoints
 ├── shared/                 # Reusable helpers & middlewares used across features
 │   ├── logger/

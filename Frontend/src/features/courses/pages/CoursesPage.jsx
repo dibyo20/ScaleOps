@@ -12,7 +12,7 @@ import CourseList from "../components/CourseList";
 const CoursesPage = () => {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
-  const { items, servedBy, statusMessage, error } = useSelector(
+  const { items, servedBy, statusMessage, error, loading } = useSelector(
     (state) => state.courses,
   );
 
@@ -20,15 +20,20 @@ const CoursesPage = () => {
     dispatch(fetchCourses());
   }, [dispatch]);
 
+  async function handleCreateCourse(payload) {
+    const action = await dispatch(createCourse(payload));
+    return createCourse.fulfilled.match(action);
+  }
+
   return (
     <section>
       <h2>Courses {servedBy && <small>(served by {servedBy})</small>}</h2>
       {user && (
-        <CourseForm onCreate={(payload) => dispatch(createCourse(payload))} />
+        <CourseForm onCreate={handleCreateCourse} loading={loading.create} />
       )}
 
-      {statusMessage && <p>{statusMessage}</p>}
-      {error && <p>{error}</p>}
+      {statusMessage && <p role="status">{statusMessage}</p>}
+      {error && <p role="alert">{error}</p>}
 
       <CourseList
         courses={items}

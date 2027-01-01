@@ -2,22 +2,22 @@ import { Link } from "react-router-dom";
 
 const CourseList = ({ courses, isAuthenticated, onEnroll, onDelete }) => {
   return (
-    <ul>
+    <ul className="course-list">
       {courses.map((course) => (
-        <li key={course._id}>
-          <Link to={`/courses/${course._id}`}>
+        <li className="course-list-item" key={course._id}>
+          <Link className="course-list-link" to={`/courses/${course._id}`}>
             <strong>{course.title}</strong>
           </Link>
-          <span> - {course.description}</span>
+          <span className="course-list-desc">{course.description}</span>
           {isAuthenticated && (
-            <>
-              <button type="button" onClick={() => onEnroll(course._id)}>
+            <div className="course-list-actions">
+              <button className="course-enroll-btn" type="button" onClick={() => onEnroll(course._id)}>
                 Enroll
               </button>
-              <button type="button" onClick={() => onDelete(course._id)}>
+              <button className="course-delete-btn" type="button" onClick={() => onDelete(course._id)}>
                 Delete
               </button>
-            </>
+            </div>
           )}
         </li>
       ))}

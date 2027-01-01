@@ -1,0 +1,214 @@
+@use "../../../shared/styles/mixins" as *;
+
+.notifications-page {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @include tablet {
+    max-width: 100%;
+    gap: 1.25rem;
+  }
+
+  @include mobile {
+    gap: 1rem;
+  }
+}
+
+.notifications-card {
+  @include glass-panel(20px, rgba(13, 19, 36, 0.64));
+  border-radius: var(--radius-xl);
+  padding: 1.65rem 1.85rem;
+
+  @include tablet {
+    padding: 1.4rem 1.5rem;
+  }
+
+  @include mobile {
+    padding: 1.2rem;
+    border-radius: var(--radius-lg);
+  }
+}
+
+.notifications-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.notifications-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.notifications-title {
+  margin: 0.35rem 0 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+
+  @include mobile {
+    font-size: 1.28rem;
+  }
+}
+
+.notifications-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.75rem;
+}
+
+.notifications-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  font-weight: 600;
+  text-transform: capitalize;
+  backdrop-filter: blur(8px);
+}
+
+.notifications-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+
+  &--connected {
+    background: var(--accent-emerald);
+    box-shadow: 0 0 8px var(--accent-emerald);
+  }
+
+  &--connecting {
+    background: var(--accent-amber);
+    animation: notifications-pulse 1.4s ease-in-out infinite;
+  }
+}
+
+.notifications-instance-pill {
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(15, 23, 42, 0.72);
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+
+  strong {
+    color: var(--text-primary);
+  }
+}
+
+.notifications-actions {
+  margin-top: 1.15rem;
+}
+
+.notifications-ping-btn {
+  @include glass-button-primary;
+  padding: 0.62rem 1.15rem;
+  font-size: 0.82rem;
+
+  @include mobile {
+    width: 100%;
+  }
+}
+
+.notifications-error {
+  @include alert-banner(#fda4af, rgba(244, 63, 94, 0.14), rgba(244, 63, 94, 0.35));
+  margin-top: 1rem;
+}
+
+.notifications-skeleton {
+  @include glass-panel(18px);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.notifications-empty {
+  @include glass-panel(18px);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem 1.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.notifications-list-title {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.notifications-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li + li {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+.notifications-list-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.82rem 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+
+  &:first-child {
+    padding-top: 0.25rem;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+}
+
+.notifications-instance-tag {
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(56, 189, 248, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #bae6fd;
+}
+
+@keyframes notifications-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}

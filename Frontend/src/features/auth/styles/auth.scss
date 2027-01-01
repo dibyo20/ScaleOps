@@ -1,0 +1,133 @@
+@use "../../../shared/styles/mixins" as *;
+
+.auth-page {
+  min-height: calc(100vh - 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+
+  @include tablet {
+    padding: 1.75rem 1.25rem;
+  }
+
+  @include mobile {
+    min-height: calc(100vh - 2rem);
+    padding: 1rem 0.25rem;
+    align-items: flex-start;
+  }
+}
+
+.auth-card {
+  @include glass-panel(22px, rgba(13, 19, 36, 0.64));
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--radius-xl);
+  padding: 2.25rem 2rem;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.6), transparent);
+  }
+
+  @include tablet {
+    max-width: 420px;
+    padding: 2rem 1.75rem;
+  }
+
+  @include mobile {
+    max-width: 100%;
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+}
+
+.auth-title {
+  margin: 0 0 1.5rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  &::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 12px var(--accent-cyan);
+    flex-shrink: 0;
+  }
+
+  @include mobile {
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+
+  @include mobile {
+    gap: 0.95rem;
+  }
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+
+  label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+  }
+
+  input {
+    @include glass-input;
+  }
+}
+
+.auth-error {
+  @include alert-banner(#fda4af, rgba(244, 63, 94, 0.14), rgba(244, 63, 94, 0.35));
+}
+
+.auth-submit {
+  @include glass-button-primary;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.82rem 1.25rem;
+}
+
+.auth-footer {
+  margin: 1.4rem 0 0;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+
+  a {
+    font-weight: 600;
+    color: var(--accent-cyan);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

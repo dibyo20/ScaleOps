@@ -11,8 +11,8 @@ const RegisterForm = ({ onSubmit, error, loading }) => {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
+    <form className="auth-form" onSubmit={handleSubmit}>
+      <div className="auth-field">
         <label htmlFor="register-name">Name</label>
         <input
           type="text"
@@ -22,7 +22,7 @@ const RegisterForm = ({ onSubmit, error, loading }) => {
           required
         />
       </div>
-      <div>
+      <div className="auth-field">
         <label htmlFor="register-email">Email</label>
         <input
           type="email"
@@ -32,7 +32,7 @@ const RegisterForm = ({ onSubmit, error, loading }) => {
           required
         />
       </div>
-      <div>
+      <div className="auth-field">
         <label htmlFor="register-password">Password</label>
         <input
           type="password"
@@ -42,8 +42,8 @@ const RegisterForm = ({ onSubmit, error, loading }) => {
           required
         />
       </div>
-      {error && <p role="alert">{error}</p>}
-      <button type="submit" disabled={loading}>
+      {error && <p className="auth-error" role="alert">{error}</p>}
+      <button className="auth-submit" type="submit" disabled={loading}>
         {loading ? "Registering..." : "Register"}
       </button>
     </form>

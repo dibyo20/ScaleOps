@@ -10,8 +10,8 @@ const LoginForm = ({ onSubmit, error, loading }) => {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
+    <form className="auth-form" onSubmit={handleSubmit}>
+      <div className="auth-field">
         <label htmlFor="login-email">Email</label>
         <input
           type="email"
@@ -20,7 +20,7 @@ const LoginForm = ({ onSubmit, error, loading }) => {
           onChange={(e) => setEmail(e.target.value)}
         />
       </div>
-      <div>
+      <div className="auth-field">
         <label htmlFor="login-password">Password</label>
         <input
           type="password"
@@ -29,8 +29,8 @@ const LoginForm = ({ onSubmit, error, loading }) => {
           onChange={(e) => setPassword(e.target.value)}
         />
       </div>
-      {error && <p role="alert">{error}</p>}
-      <button type="submit" disabled={loading}>
+      {error && <p className="auth-error" role="alert">{error}</p>}
+      <button className="auth-submit" type="submit" disabled={loading}>
         {loading ? "Logging in..." : "Login"}
       </button>
     </form>

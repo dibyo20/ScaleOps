@@ -8,6 +8,7 @@ import {
 } from "../courses.slice";
 import { CourseForm } from "../components/CourseForm";
 import CourseList from "../components/CourseList";
+import "../styles/courses.scss";
 
 const CoursesPage = () => {
   const dispatch = useDispatch();
@@ -26,14 +27,16 @@ const CoursesPage = () => {
   }
 
   return (
-    <section>
-      <h2>Courses {servedBy && <small>(served by {servedBy})</small>}</h2>
+    <section className="courses-page">
+      <header className="courses-header">
+        <h2>Courses {servedBy && <small>(served by {servedBy})</small>}</h2>
+      </header>
       {user && (
         <CourseForm onCreate={handleCreateCourse} loading={loading.create} />
       )}
 
-      {statusMessage && <p role="status">{statusMessage}</p>}
-      {error && <p role="alert">{error}</p>}
+      {statusMessage && <p className="courses-status" role="status">{statusMessage}</p>}
+      {error && <p className="courses-error" role="alert">{error}</p>}
 
       <CourseList
         courses={items}

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { enrollInCourse, fetchCourseById } from "../courses.slice";
+import "../styles/courses.scss";
 
 const CourseDetailPage = () => {
   const { id } = useParams();
@@ -19,36 +20,42 @@ const CourseDetailPage = () => {
 
   if (!selected) {
     return (
-      <section>
-        <p>Loading course details...</p>
-        <Link to="/courses">Back to Courses</Link>
+      <section className="course-detail-page">
+        <div className="course-detail-card">
+          <p>Loading course details...</p>
+          <Link className="course-detail-back" to="/courses">Back to Courses</Link>
+        </div>
       </section>
     );
   }
   return (
-    <section>
-      <h2>{selected.title}</h2>
-      <p>{selected.description}</p>
-      <p>
-        Level: <code>{selected.level}</code> | Instructor: {selected.instructor}
-      </p>
-      {servedBy && (
-        <p>
-          Served by Instance: <code>{servedBy}</code>
+    <section className="course-detail-page">
+      <div className="course-detail-card">
+        <h2>{selected.title}</h2>
+        <p>{selected.description}</p>
+        <p className="course-detail-meta">
+          <span>Level: <code>{selected.level}</code></span>
+          <span>Instructor: {selected.instructor}</span>
         </p>
-      )}
-      {user && (
-        <button
-          type="button"
-          onClick={() => dispatch(enrollInCourse(selected._id))}
-        >
-          Enroll Now
-        </button>
-      )}
-      {statusMessage && <p>{statusMessage}</p>}
-      <p>
-        <Link to="/courses">Back to Courses</Link>
-      </p>
+        {servedBy && (
+          <p>
+            Served by Instance: <code>{servedBy}</code>
+          </p>
+        )}
+        {user && (
+          <button
+            className="course-detail-enroll-btn"
+            type="button"
+            onClick={() => dispatch(enrollInCourse(selected._id))}
+          >
+            Enroll Now
+          </button>
+        )}
+        {statusMessage && <p className="courses-status">{statusMessage}</p>}
+        <p>
+          <Link className="course-detail-back" to="/courses">Back to Courses</Link>
+        </p>
+      </div>
     </section>
   );
 };

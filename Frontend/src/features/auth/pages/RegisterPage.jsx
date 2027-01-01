@@ -3,6 +3,7 @@ import RegisterForm from "../components/RegisterForm";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { clearAuthError, register } from "../auth.slice";
+import "../styles/auth.scss";
 
 const RegisterPage = () => {
   const dispatch = useDispatch();
@@ -24,16 +25,18 @@ const RegisterPage = () => {
   }
 
   return (
-    <section>
-      <h2>Register</h2>
-      <RegisterForm
-        onSubmit={handleRegister}
-        error={error}
-        loading={status === "loading"}
-      />
-      <p>
-        Already have an account? <Link to="/login">Login</Link>
-      </p>
+    <section className="auth-page">
+      <div className="auth-card">
+        <h2 className="auth-title">Register</h2>
+        <RegisterForm
+          onSubmit={handleRegister}
+          error={error}
+          loading={status === "loading"}
+        />
+        <p className="auth-footer">
+          Already have an account? <Link to="/login">Login</Link>
+        </p>
+      </div>
     </section>
   );
 };

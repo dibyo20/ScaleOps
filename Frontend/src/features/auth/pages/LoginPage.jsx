@@ -3,6 +3,7 @@ import LoginForm from '../components/LoginForm'
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { clearAuthError, login } from '../auth.slice';
+import '../styles/auth.scss';
 
 const LoginPage = () => {
 
@@ -25,16 +26,18 @@ const LoginPage = () => {
     }
 
   return (
-    <section>
-        <h2>Login</h2>
+    <section className="auth-page">
+      <div className="auth-card">
+        <h2 className="auth-title">Login</h2>
         <LoginForm 
         onSubmit={handleLogin}
         error={error}
         loading={status === 'loading'}
         />
-        <p>
+        <p className="auth-footer">
             New Student? <Link to="/register">Create an account</Link>
         </p>
+      </div>
     </section>
   )
 }

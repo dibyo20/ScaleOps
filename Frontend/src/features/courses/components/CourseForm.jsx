@@ -47,11 +47,11 @@ export function CourseForm({ onCreate, loading }) {
   }
 
   return (
-    <section>
+    <section className="course-form-card">
       <h3>Create a course</h3>
       <p>Share a new learning opportunity with your students.</p>
 
-      <form onSubmit={handleSubmit}>
+      <form className="course-form" onSubmit={handleSubmit}>
         <label>
           Course title
           <input
@@ -109,7 +109,7 @@ export function CourseForm({ onCreate, loading }) {
           />
         </label>
 
-        {validationError && <p role="alert">{validationError}</p>}
+        {validationError && <p className="course-form-error" role="alert">{validationError}</p>}
 
         <button type="submit" disabled={loading}>
           {loading ? "Creating course..." : "Create course"}

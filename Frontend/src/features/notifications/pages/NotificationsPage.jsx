@@ -18,6 +18,7 @@ import {
   MagneticButton,
   SkeletonHandoff,
 } from "../../../shared/ui/LiquidPrimitives";
+import "../styles/notifications.scss";
 
 const NotificationsPage = () => {
   const dispatch = useDispatch();
@@ -45,56 +46,51 @@ const NotificationsPage = () => {
   }
 
   return (
-    <section className="space-y-6">
-      <div className="stitch-card rounded-2xl p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+    <section className="notifications-page">
+      <div className="notifications-card">
+        <div className="notifications-header">
           <div>
-            <p className="text-[11px] font-medium tracking-widest text-slate-400 uppercase">
-              WEBSOCKET STREAM
-            </p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-white">
+            <p className="notifications-eyebrow">WEBSOCKET STREAM</p>
+            <h2 className="notifications-title">
               Real-Time Socket.IO Notifications
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-[11px]">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-3 py-1 font-medium text-emerald-400">
+          <div className="notifications-badges">
+            <span className="notifications-status-pill">
               <span
-                className={`h-1.5 w-1.5 rounded-full ${
+                className={`notifications-status-dot ${
                   status === "connected"
-                    ? "bg-emerald-400"
+                    ? "notifications-status-dot--connected"
                     : status === "connecting"
-                      ? "animate-pulse bg-amber-400"
-                      : "bg-slate-400"
+                      ? "notifications-status-dot--connecting"
+                      : ""
                 }`}
               />
               <span>{status}</span>
             </span>
 
             {status === "connected" && (
-              <span className="rounded-full border border-white/[0.08] bg-[#1c2230] px-3 py-1 font-mono text-slate-300">
-                Instance: <strong className="text-white">{connectedTo}</strong>
+              <span className="notifications-instance-pill">
+                Instance: <strong>{connectedTo}</strong>
               </span>
             )}
           </div>
         </div>
 
-        <div className="mt-4">
+        <div className="notifications-actions">
           <MagneticButton
             type="button"
             onClick={handleSendPing}
             disabled={status !== "connected"}
-            className="rounded-md bg-white px-4 py-2 text-xs font-semibold text-[#0d1016] hover:bg-slate-200 disabled:opacity-40"
+            className="notifications-ping-btn"
           >
             Send Broadcast Ping
           </MagneticButton>
         </div>
 
         {connectionError && (
-          <p
-            role="alert"
-            className="mt-4 rounded-md border border-rose-500/30 bg-rose-500/15 px-4 py-2.5 text-xs font-medium text-rose-300"
-          >
+          <p role="alert" className="notifications-error">
             Connection failed: {connectionError}
           </p>
         )}
@@ -103,7 +99,7 @@ const NotificationsPage = () => {
       <SkeletonHandoff
         loading={status === "connecting"}
         skeleton={
-          <div className="stitch-card space-y-3 rounded-2xl p-6">
+          <div className="notifications-skeleton">
             <Skeleton height={16} width={160} />
             <Skeleton height={40} />
             <Skeleton height={40} />
